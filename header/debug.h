@@ -79,10 +79,6 @@ void dbgr(ForwardIterator begin, ForwardIterator end) {
 #define dbgln() cerr << '\n'
 
 // Beginning of LeetCode section
-#define LN ListNode
-#define LNP ListNode*
-#define TN TreeNode
-#define TNP TreeNode*
 
 struct ListNode {
   int val;
@@ -102,7 +98,7 @@ struct TreeNode {
       : val(x), left(left), right(right) {}
 };
 
-void PrePrintLCTree(TNP root) {
+void PrePrintLCTree(TreeNode* root) {
   if (!root) return;
   dbgi(root->val);
   PrePrintLCTree(root->left);
@@ -115,12 +111,12 @@ class LCCodec {
   string serialize(TreeNode* root) {
     if (!root) return "";
 
-    vector<TNP> a;
+    vector<TreeNode*> a;
     a.push_back(root);
     string ans;
 
     while (!a.empty()) {
-      vector<TNP> b;
+      vector<TreeNode*> b;
 
       string tmp;
       for (auto x : a) {
@@ -157,7 +153,7 @@ class LCCodec {
 
   // Decodes your encoded data to tree.
   TreeNode* deserialize(string data) {
-    vector<TNP> a;
+    vector<TreeNode*> a;
     int n = int(data.size());
     vector<string> b;
 
@@ -177,7 +173,7 @@ class LCCodec {
       if (x == "null")
         a.push_back(nullptr);
       else
-        a.push_back(new TN(stoi(x)));
+        a.push_back(new TreeNode(stoi(x)));
     }
 
     int m = int(a.size());
@@ -196,11 +192,11 @@ class LCCodec {
   }
 };
 
-LNP CreateList(std::vector<int> a) {
-  LN *du{new LN(0)}, *cur{}, *pre{du};
+ListNode* CreateList(std::vector<int> a) {
+  ListNode *du{new ListNode(0)}, *cur{}, *pre{du};
 
   for (auto x : a) {
-    cur = new LN(x);
+    cur = new ListNode(x);
     pre->next = cur;
     pre = cur;
   }
@@ -210,7 +206,7 @@ LNP CreateList(std::vector<int> a) {
   return res;
 }
 
-void PrintList(LNP head) {
+void PrintList(ListNode* head) {
   while (head) {
     dbgi(head->val);
     head = head->next;
