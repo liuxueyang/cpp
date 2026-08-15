@@ -6,19 +6,19 @@
 
 using namespace std;
 
-void __print(int x) { cerr << x; }
-void __print(long x) { cerr << x; }
-void __print(long long x) { cerr << x; }
-void __print(unsigned x) { cerr << x; }
-void __print(unsigned long x) { cerr << x; }
-void __print(unsigned long long x) { cerr << x; }
-void __print(float x) { cerr << x; }
-void __print(double x) { cerr << x; }
-void __print(long double x) { cerr << x; }
-void __print(char x) { cerr << '\'' << x << '\''; }
-void __print(const char* x) { cerr << '\"' << x << '\"'; }
-void __print(const string& x) { cerr << '\"' << x << '\"'; }
-void __print(bool x) { cerr << (x ? "true" : "false"); }
+void __print1(int x) { cerr << x; }
+void __print1(long x) { cerr << x; }
+void __print1(long long x) { cerr << x; }
+void __print1(unsigned x) { cerr << x; }
+void __print1(unsigned long x) { cerr << x; }
+void __print1(unsigned long long x) { cerr << x; }
+void __print1(float x) { cerr << x; }
+void __print1(double x) { cerr << x; }
+void __print1(long double x) { cerr << x; }
+void __print1(char x) { cerr << '\'' << x << '\''; }
+void __print1(const char* x) { cerr << '\"' << x << '\"'; }
+void __print1(const string& x) { cerr << '\"' << x << '\"'; }
+void __print1(bool x) { cerr << (x ? "true" : "false"); }
 
 #define MYNOCOLOR 1
 
@@ -31,19 +31,19 @@ void __print(bool x) { cerr << (x ? "true" : "false"); }
 #endif  // endof defined
 
 template <typename T, typename V>
-void __print(const pair<T, V>& x) {
+void __print1(const pair<T, V>& x) {
   cerr << '{';
-  __print(x.first);
+  __print1(x.first);
   cerr << ", ";
-  __print(x.second);
+  __print1(x.second);
   cerr << '}';
 }
 
 template <typename T>
-void __print(const T& x) {
+void __print1(const T& x) {
   int f = 0;
   cerr << '{';
-  for (auto& i : x) cerr << (f++ ? ", " : ""), __print(i);
+  for (auto& i : x) cerr << (f++ ? ", " : ""), __print1(i);
   cerr << "}";
 }
 
@@ -51,7 +51,7 @@ void _print() { cerr << "]\n"; }
 
 template <typename T, typename... V>
 void _print(T t, V... v) {
-  __print(t);
+  __print1(t);
   if (sizeof...(v)) cerr << ", ";
   _print(v...);
 }
@@ -62,7 +62,7 @@ void dbgr(ForwardIterator begin, ForwardIterator end) {
   ForwardIterator it = begin;
   while (it != end) {
     if (it != begin) cerr << ", ";
-    __print(*it);
+    __print1(*it);
     it++;
   }
   cerr << "]" << _END_COLOR << '\n';
