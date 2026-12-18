@@ -137,4 +137,5 @@ Makefile
 .editorconfig
 
 .vscode
+.DS_Store
 
